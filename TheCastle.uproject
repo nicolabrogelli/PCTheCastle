@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "The Castle - port per Windows del gioco MSX + V9990 (GFX9000)",
+	"Modules": [
+		{
+			"Name": "TheCastle",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

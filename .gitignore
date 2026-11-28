@@ -1,0 +1,13 @@
+# Unreal Engine
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+# Harness headless
+Tools/Headless/out/
+Package/
