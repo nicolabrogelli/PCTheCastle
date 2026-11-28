@@ -8,7 +8,7 @@
 setlocal
 pushd "%~dp0"
 set CORE=..\..\Source\TheCastle\Private\Core
-set DATA=..\..\..\..\data
+set DATA=..\..\Data
 if not exist out mkdir out
 cl /nologo /std:c++17 /EHsc /O2 /W3 /I"%DATA%" /Fe:out\castle_headless.exe /Fo:out\ ^
    HeadlessMain.cpp %CORE%\CastleHardware.cpp %CORE%\CastlePsg.cpp %CORE%\CastlePawn.cpp ^

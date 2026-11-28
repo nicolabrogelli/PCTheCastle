@@ -244,6 +244,7 @@ namespace Castle
 		bool s_GameWaiting = false;
 		bool s_Quit        = false;
 		bool s_Running     = false;
+		std::atomic<bool> s_ExitRequested{ false };
 	}
 
 	void HW_SetInterruptHandler(InterruptHandler handler)
@@ -284,6 +285,7 @@ namespace Castle
 			s_Quit = false;
 			s_Running = true;
 			s_Handler = nullptr;
+			s_ExitRequested = false;
 		}
 
 		s_Thread = std::thread([entry]()
@@ -336,5 +338,16 @@ namespace Castle
 	{
 		std::lock_guard<std::mutex> lock(s_Mutex);
 		return s_Running;
+	}
+
+	void Machine_RequestExit()
+	{
+		s_ExitRequested = true;
+		throw MachineQuit(); // Termina il thread di gioco (vedi Machine_Start)
+	}
+
+	bool Machine_ExitRequested()
+	{
+		return s_ExitRequested;
 	}
 }

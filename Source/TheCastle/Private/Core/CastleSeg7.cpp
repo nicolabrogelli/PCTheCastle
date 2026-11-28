@@ -192,35 +192,35 @@ namespace Castle
 
 	static void drawTitleCursor(u8 cursor)
 	{
-		Print_SetPosition(10, 10);
+		Print_SetPosition(10, 8);
 		Print_DrawText((cursor == 0) ? ">" : " ");
-		Print_SetPosition(10, 12);
+		Print_SetPosition(10, 10);
 		Print_DrawText((cursor == 1) ? ">" : " ");
+		v9Call(V9OP_SYNC_ROW, 8, 0, 0);
 		v9Call(V9OP_SYNC_ROW, 10, 0, 0);
-		v9Call(V9OP_SYNC_ROW, 12, 0, 0);
 	}
 
 	static void drawTitleDifficulty(u8 difficulty)
 	{
-		Print_SetPosition(8, 15);
+		Print_SetPosition(8, 12);
 		Print_DrawText("LEVEL  <        >");
-		Print_SetPosition(17, 15);
+		Print_SetPosition(17, 12);
 		Print_DrawText(g_DifficultyNames[difficulty]);
-		v9Call(V9OP_SYNC_ROW, 15, 0, 0);
+		v9Call(V9OP_SYNC_ROW, 12, 0, 0);
 	}
 
 	static void drawPushSpace(bool visible)
 	{
 		if (visible)
 		{
-			Print_SetPosition(9, 17);
+			Print_SetPosition(9, 14);
 			Print_DrawText("PUSH SPACE KEY");
 		}
 		else
 		{
-			VDP_FillVRAM_16K(0, g_ScreenLayoutLow + 17 * 32 + 9, 14);
+			VDP_FillVRAM_16K(0, g_ScreenLayoutLow + 14 * 32 + 9, 14);
 		}
-		v9Call(V9OP_SYNC_ROW, 17, 0, 0);
+		v9Call(V9OP_SYNC_ROW, 14, 0, 0);
 	}
 
 	static void drawTitle(u8 cursor, u8 difficulty)
@@ -232,13 +232,16 @@ namespace Castle
 		VDP_WriteVRAM_16K(g_V9Logo, g_ScreenLayoutLow + 4 * 32 + 6, V9_LOGO_WIDTH);
 		VDP_WriteVRAM_16K(g_V9Logo + V9_LOGO_WIDTH, g_ScreenLayoutLow + 5 * 32 + 6, V9_LOGO_WIDTH);
 
-		Print_SetPosition(12, 10);
+		Print_SetPosition(12, 8);
 		Print_DrawText("1 PLAYER");
-		Print_SetPosition(12, 12);
+		Print_SetPosition(12, 10);
 		Print_DrawText("2 PLAYERS");
 		drawTitleCursor(cursor);
 		drawTitleDifficulty(difficulty);
 		drawPushSpace(TRUE);
+
+		Print_SetPosition(9, 16);
+		Print_DrawText("ESC: EXIT GAME");
 
 		Print_SetPosition(2, 23);
 		Print_DrawText(" 2026 8BIT SOFTWARE PROJECT ");
@@ -289,6 +292,7 @@ namespace Castle
 	{
 		u8 cursor = (players == 2) ? 1 : 0;
 		u8 prev = 0xFF; // I tasti gia' premuti vanno rilasciati prima di essere riconosciuti
+		bool escPrev = TRUE; // ESC usato nel Game Over per tornare qui: va prima rilasciato
 		u16 idle = 0;
 		u8 blink = 0;
 		bool showTable = FALSE;
@@ -306,6 +310,15 @@ namespace Castle
 			u8 pushed = in & (u8)~prev;
 			prev = in;
 			idle = pushed ? 0 : (u16)(idle + 1);
+
+			// ESC = esci dal gioco e torna a Windows
+			bool esc = !(Keyboard_Read(7) & KEY_FLAG(KEY_ESC));
+			bool escPushed = esc && !escPrev;
+			escPrev = esc;
+			if (escPushed && !showTable)
+				Machine_RequestExit();
+			if (esc)
+				idle = 0;
 
 			if (showTable)
 			{

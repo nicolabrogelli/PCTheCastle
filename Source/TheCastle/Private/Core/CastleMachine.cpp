@@ -24,6 +24,11 @@ namespace CastleMachine
 		return Machine_IsRunning();
 	}
 
+	bool ExitRequested()
+	{
+		return Machine_ExitRequested();
+	}
+
 	void SetInput(const InputState& in)
 	{
 		// Matrice della tastiera MSX: bit a 0 = tasto premuto

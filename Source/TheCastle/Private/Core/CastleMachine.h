@@ -39,6 +39,7 @@ namespace CastleMachine
 	void Start();                            // Avvia il thread di gioco
 	void Stop();                             // Ferma il thread di gioco
 	bool IsRunning();
+	bool ExitRequested();                    // Il giocatore ha scelto ESC: uscire dal gioco
 	void SetInput(const InputState& input);  // Da chiamare prima di StepFrame
 	bool StepFrame();                        // Un VBlank (1/50 s di gioco)
 	void RenderFrame(uint32_t* outBGRA);     // ScreenWidth x ScreenHeight pixel

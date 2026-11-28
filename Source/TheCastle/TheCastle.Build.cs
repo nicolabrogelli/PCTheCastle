@@ -16,8 +16,8 @@ public class TheCastle : ModuleRules
 		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "RHI", "RenderCore", "AudioExtensions" });
 
 		// I dati del gioco (livelli, grafica V9990, musica PSG) vengono letti
-		// direttamente dagli header C del progetto MSX: <repo>/data
-		string DataDir = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "..", "..", "data"));
+		// dagli header C generati dal progetto MSX, copiati in <progetto>/Data
+		string DataDir = Path.GetFullPath(Path.Combine(ModuleDirectory, "..", "..", "Data"));
 		PrivateIncludePaths.Add(DataDir);
 	}
 }

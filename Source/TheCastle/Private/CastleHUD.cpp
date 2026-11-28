@@ -12,6 +12,7 @@
 #include "GameFramework/PlayerController.h"
 #include "InputCoreTypes.h"
 #include "Kismet/GameplayStatics.h"
+#include "Kismet/KismetSystemLibrary.h"
 #include "RHITypes.h"
 #include "TextureResource.h"
 
@@ -119,8 +120,20 @@ void ACastleHUD::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
-	if (!bMachineStarted || !CastleMachine::IsRunning())
+	if (!bMachineStarted)
 		return;
+
+	if (!CastleMachine::IsRunning())
+	{
+		// ESC nel menu iniziale: si chiude il gioco e si torna a Windows
+		if (CastleMachine::ExitRequested())
+		{
+			bMachineStarted = false;
+			CastleMachine::Stop();
+			UKismetSystemLibrary::QuitGame(this, GetOwningPlayerController(), EQuitPreference::Quit, false);
+		}
+		return;
+	}
 
 	UpdateInput();
 

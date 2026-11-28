@@ -88,6 +88,33 @@ int main(int argc, char** argv)
 {
 	std::string outDir = (argc > 1) ? argv[1] : ".";
 
+	// castle_headless <out> esc : verifica che ESC nel menu iniziale chiuda il gioco
+	if (argc > 2 && std::strcmp(argv[2], "esc") == 0)
+	{
+		CastleMachine::Start();
+		std::vector<uint32_t> px(CastleMachine::ScreenWidth * CastleMachine::ScreenHeight);
+		for (int f = 0; f < 200; f++)
+		{
+			CastleMachine::InputState in;
+			in.Escape = (f >= 10 && f < 13) || (f >= 60 && f < 64); // Il primo ESC tenuto all'avvio
+			CastleMachine::SetInput(in);
+			if (f == 50)
+			{
+				CastleMachine::RenderFrame(px.data());
+				WriteBMP(outDir + "/title_esc.bmp", px.data(), CastleMachine::ScreenWidth, CastleMachine::ScreenHeight);
+			}
+			if (!CastleMachine::StepFrame())
+			{
+				std::printf("Gioco terminato al frame %d, uscita richiesta: %s\n", f, CastleMachine::ExitRequested() ? "si" : "no");
+				CastleMachine::Stop();
+				return CastleMachine::ExitRequested() ? 0 : 1;
+			}
+		}
+		std::printf("ESC non ha chiuso il gioco\n");
+		CastleMachine::Stop();
+		return 1;
+	}
+
 	std::vector<Step> script = {
 		{ 100, 104, Press([](CastleMachine::InputState& i) { i.Space = true; }) },  // Inizia (1P, EASY)
 		{ 200, 260, Press([](CastleMachine::InputState& i) { i.Left = true; }) },   // Cammina a sinistra

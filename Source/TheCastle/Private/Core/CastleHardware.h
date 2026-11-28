@@ -160,4 +160,7 @@ namespace Castle
 	// Restituisce FALSE se il thread di gioco non e' attivo.
 	bool Machine_StepFrame();
 	bool Machine_IsRunning();
+	// Chiamata dal gioco: chiude il thread di gioco e chiede all'host di uscire
+	[[noreturn]] void Machine_RequestExit();
+	bool Machine_ExitRequested();
 }
