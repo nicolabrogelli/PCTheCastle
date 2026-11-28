@@ -1129,6 +1129,39 @@ namespace Castle
 		Audio_Update();
 	}
 
+	// Strumento di debug (harness headless): disegna le stanze una alla volta,
+	// senza far girare la partita. La stanza da mostrare arriva da g_ViewerRoom.
+	volatile u8 g_ViewerRoom = 0;
+
+	void CastleRoomViewer()
+	{
+		ResetGlobals();
+		VDP_ClearVRAM();
+		V9_Reset();
+		PSG_Reset();
+		Audio_Init();
+		HW_SetInterruptHandler(VSyncCallback);
+
+		State_Initialize();
+		restoreLevel();
+		initCharacter(&g_Player, 0);
+		initInventory();
+		initLife();
+		g_Player.Life = MAX_LIVES;
+		g_LevelPrev = 0;
+
+		u8 shown = 0xFF;
+		for (;;)
+		{
+			if (g_ViewerRoom != shown)
+			{
+				shown = g_ViewerRoom;
+				drawLevel(shown);
+			}
+			WaitVBlank();
+		}
+	}
+
 	void CastleMain()
 	{
 		ResetGlobals();

@@ -88,6 +88,26 @@ int main(int argc, char** argv)
 {
 	std::string outDir = (argc > 1) ? argv[1] : ".";
 
+	// castle_headless <out> rooms : uno screenshot per ogni stanza (visualizzatore di debug)
+	if (argc > 2 && std::strcmp(argv[2], "rooms") == 0)
+	{
+		CastleMachine::StartRoomViewer();
+		std::vector<uint32_t> px(CastleMachine::ScreenWidth * CastleMachine::ScreenHeight);
+		for (int r = 0; r < 28; r++)
+		{
+			CastleMachine::ShowRoom(r);
+			for (int f = 0; f < 5; f++)
+				CastleMachine::StepFrame();
+			CastleMachine::RenderFrame(px.data());
+			char name[64];
+			std::snprintf(name, sizeof(name), "/room_%02d.bmp", r);
+			WriteBMP(outDir + name, px.data(), CastleMachine::ScreenWidth, CastleMachine::ScreenHeight);
+		}
+		CastleMachine::Stop();
+		std::printf("Stanze salvate\n");
+		return 0;
+	}
+
 	// castle_headless <out> esc : verifica che ESC nel menu iniziale chiuda il gioco
 	if (argc > 2 && std::strcmp(argv[2], "esc") == 0)
 	{

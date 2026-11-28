@@ -242,6 +242,8 @@ namespace Castle
 	void playerDeathAnimation();
 	void playerDeathGameOver();
 	void CastleMain();
+	void CastleRoomViewer();        // Debug: solo disegno delle stanze
+	extern volatile u8 g_ViewerRoom;
 
 	//=========================================================================
 	// tiles.c

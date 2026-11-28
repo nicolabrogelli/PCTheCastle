@@ -14,6 +14,16 @@ namespace CastleMachine
 		Machine_Start(CastleMain);
 	}
 
+	void StartRoomViewer()
+	{
+		Machine_Start(CastleRoomViewer);
+	}
+
+	void ShowRoom(int room)
+	{
+		g_ViewerRoom = (u8)room;
+	}
+
 	void Stop()
 	{
 		Machine_Stop();

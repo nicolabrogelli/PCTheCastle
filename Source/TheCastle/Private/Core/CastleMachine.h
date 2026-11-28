@@ -37,6 +37,8 @@ namespace CastleMachine
 	};
 
 	void Start();                            // Avvia il thread di gioco
+	void StartRoomViewer();                  // Debug: mostra le stanze senza giocare
+	void ShowRoom(int room);                 // Debug: stanza da mostrare (0..NUM_LEVELS-1)
 	void Stop();                             // Ferma il thread di gioco
 	bool IsRunning();
 	bool ExitRequested();                    // Il giocatore ha scelto ESC: uscire dal gioco
